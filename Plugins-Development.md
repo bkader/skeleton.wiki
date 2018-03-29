@@ -10,16 +10,16 @@ To create your first plugin, here are step you need to follow:
 
 ```json
 {
-	"name": "Plugin Name",
-	"plugin_uri": "plugin website url",
-	"description": "plugin description",
-	"version": "plugin version",
-	"license": "MIT",
-	"license_uri": "https://opensource.org/licenses/MIT",
-	"author": "your name",
-	"author_uri": "your website",
-	"author_email": "your email address if you wish to provide support",
-	"tags": "plugin, comma, separated, tags"
+    "name": "Plugin Name",
+    "plugin_uri": "plugin website url",
+    "description": "plugin description",
+    "version": "plugin version",
+    "license": "MIT",
+    "license_uri": "https://opensource.org/licenses/MIT",
+    "author": "your name",
+    "author_uri": "your website",
+    "author_email": "your email address if you wish to provide support",
+    "tags": "plugin, comma, separated, tags"
 }
 ```
 
@@ -36,46 +36,46 @@ Let's suppose I have a plugin called **Hello World** of which the folder is name
 ```php
 # Anonymous function:
 add_action('plugin_install_helloworld', function() {
-	// Do your magic.
+    // Do your magic.
 });
 
 # Defined function:
 add_action('plugin_activate_helloworld', 'hello_world_activate');
 if ( ! function_exists('hello_world_activate'))
 {
-	function hello_world_activate()
-	{
-		// Do your magic.
-	}
+    function hello_world_activate()
+    {
+        // Do your magic.
+    }
 }
 
 # Within a class.
 class Hello_world
 {
-	/**
-	 * Class constructor.
-	 */
-	public function __construct()
-	{
-		add_action('plugin_install_helloworld',    array($this, 'install'));
-		add_action('plugin_activate_helloworld',   array($this, 'activate'));
-		add_action('plugin_deactivate_helloworld', array($this, 'deactivate'));
-	}
+    /**
+     * Class constructor.
+     */
+    public function __construct()
+    {
+        add_action('plugin_install_helloworld',    array($this, 'install'));
+        add_action('plugin_activate_helloworld',   array($this, 'activate'));
+        add_action('plugin_deactivate_helloworld', array($this, 'deactivate'));
+    }
 
-	/**
-	 * Triggered upon plugin's installation.
-	 */
-	public function install() { // DO YOUR MAGIC. }
+    /**
+     * Triggered upon plugin's installation.
+     */
+    public function install() { // DO YOUR MAGIC. }
 
-	/**
-	 * Triggered upon plugin's activation.
-	 */
-	public function activate() { // DO YOUR MAGIC. }
+    /**
+     * Triggered upon plugin's activation.
+     */
+    public function activate() { // DO YOUR MAGIC. }
 
-	/**
-	 * Triggered upon plugin's deactivation.
-	 */
-	public function deactivate() { // DO YOUR MAGIC. }
+    /**
+     * Triggered upon plugin's deactivation.
+     */
+    public function deactivate() { // DO YOUR MAGIC. }
 }
 
 # Then we initialize the class:
@@ -89,7 +89,7 @@ If you wish to add a settings page to your plugin, simply add the **plugin_setti
 ```php
 # same plugin: Hello World.
 add_action('plugin_settings_helloworld', function() {
-	// Output your settings page (HTML).
+    # Output your settings page (HTML).
 });
 ```
 
@@ -99,22 +99,22 @@ If you wish to use CodeIgniter featured (libraries, models ... etc) or provided 
 # This function uses CodeIgniter features:
 function test()
 {
-	global $KB;
+    global $KB;
 
-	# Load helpers, libraries and models:
-	$KB->ci->load->helper('dummy');
-	$KB->ci->load->library('form_validation'); # <- You can use form validation ;)
-	$KB->ci->load->model('anything');
+    # Load helpers, libraries and models:
+    $KB->ci->load->helper('dummy');
+    $KB->ci->load->library('form_validation'); # <- You can use form validation ;)
+    $KB->ci->load->model('anything');
 }
 
 # To use the Skeleton libraries:
 function test2()
 {
-	global $KB;
+    global $KB;
 
-	# Entities, users, metadata ... etc:
-	$KB->entities->get(1);
-	$KB->users->get_by('username', 'bkader');
-	$KB->metadata->get_meta(1, 'company', TRUE);
+    # Entities, users, metadata ... etc:
+    $KB->entities->get(1);
+    $KB->users->get_by('username', 'bkader');
+    $KB->metadata->get_meta(1, 'company', TRUE);
 }
 ```
