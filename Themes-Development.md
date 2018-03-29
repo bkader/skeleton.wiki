@@ -38,6 +38,27 @@ As you guessed:
 * **language** folder contains all your language translations.
 * **template** is where views, partials and layouts are located. This folder and sub-folders are protected from direct access by an automatically generated **.htaccess** file.
 
+When developing your themes, two (**2**) files are required so your theme would be recognized and listed on the dashboard:
+
+* **functions.php**: This file handles all hooks (actions and filters) for your theme (we talk about them below).
+* **manifest.json**: This file contains all details about the theme. It is a **JSON** format file, see the example below.
+
+```json
+{
+	"name": "Theme Name",
+	"theme_uri": "your_theme_url",
+	"description": "Give your theme a short description",
+	"version": "1.0.0",
+	"license": "MIT",
+	"license_uri": "https://opensource.org/licenses/MIT",
+	"author": "Your Name",
+	"author_uri": "your_website",
+	"author_email": "email address to provide support",
+	"tags": "theme, comma, separated, tags",
+	"screenshot": "name of the screenshot if you wish to override default one"
+}
+```
+
 ## Hooks and Functions
 
 Because we are using a custom made **hooks** system that uses **actions** and **filters**, just like WordPress does, there are several hooks that you can use in order to develop your themes. Let's walk through all of them one by one and explain a bit what they do.
