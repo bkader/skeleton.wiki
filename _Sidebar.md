@@ -1,4 +1,4 @@
-**wiki**
+**Overview**
 
 * [Home](https://github.com/bkader/skeleton/wiki)
 * [Installation Instructions](https://github.com/bkader/skeleton/wiki/Installation-Instructions)
