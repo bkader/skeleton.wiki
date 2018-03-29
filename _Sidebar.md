@@ -1,0 +1,25 @@
+**wiki**
+
+* [Home](https://github.com/bkader/skeleton/wiki)
+* [Installation Instructions](https://github.com/bkader/skeleton/wiki/Installation-Instructions)
+* [CodeIgniter Modifications](https://github.com/bkader/skeleton/wiki/CodeIgniter-Modifications)
+* [Hooks System](https://github.com/bkader/skeleton/wiki/Hooks-System)
+
+**Tables and Libraries**
+
+* [Kbcore](https://github.com/bkader/skeleton/wiki/Kbcore)
+* [Entities](https://github.com/bkader/skeleton/wiki/Entities)
+* [Users](https://github.com/bkader/skeleton/wiki/Users)
+* [Groups](https://github.com/bkader/skeleton/wiki/Groups)
+* [Objects](https://github.com/bkader/skeleton/wiki/Objects)
+* [Activities](https://github.com/bkader/skeleton/wiki/Activities)
+* [Metadata](https://github.com/bkader/skeleton/wiki/Metadata)
+* [Variables](https://github.com/bkader/skeleton/wiki/Variables)
+* [Relations](https://github.com/bkader/skeleton/wiki/Relations)
+* [Options](https://github.com/bkader/skeleton/wiki/Options)
+
+**Developers Section**
+
+* [Themes](https://github.com/bkader/skeleton/wiki/Themes-Development)
+* [Plugins](https://github.com/bkader/skeleton/wiki/Plugins-Development)
+* [Development Logics](https://github.com/bkader/skeleton/wiki/Development-Logics)
