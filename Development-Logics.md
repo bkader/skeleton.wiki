@@ -1,5 +1,5 @@
 I have been asked this question **a lot**:  
-> *How is it possible to develop all kind of website with only **9** tables?*
+> How is it possible to develop all kind of website with only **9** tables?
 
 I am going to discuss few ideas here. If you cannot find yours here, simply head to our <a href="https://www.facebook.com/groups/ci.skeleton/" target="_blank">Facebook Group</a>, tell us what it is and once we find a good logic, we will reply to you there and add your idea here.
 
