@@ -1,5 +1,3 @@
-# Installation Instructions
-
 The stable branch will always be the **master** branch. So you may want to download it because any other branches will simply be there for development purposes.
 
 ## Downloading Skeleton
