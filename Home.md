@@ -1,5 +1,3 @@
-# CodeIgniter Skeleton
-
 Welcome to Codeigniter Skeleton, a whole new starter-kit that gives you a huge head start when building applications using [CodeIgniter](https://codeigniter.com/).
 
 ## What is it?
