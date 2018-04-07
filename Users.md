@@ -6,6 +6,7 @@ Users are one of the three available (*allowed*) entities types. Their data are 
 * [Searching Users](#searching-users)
 * [Updating Users](#updating-users)
 * [Deleting Users](#deleting-users)
+* [Restoring Users](#restoring-users)
 * [Counting Users](#counting-users)
 * [IMPORTANT!](#important)
 
