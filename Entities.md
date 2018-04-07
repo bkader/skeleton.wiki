@@ -1,3 +1,4 @@
+
 All what's on the website is considered to be an **entity**. Users, groups, and objects are all entities. The reason behind this approach if to have real **Global Unique IDs** and unique usernames. This way, if you displaying the entity's page is done by simply going to "*site_url/__username__*".
 In fact, if you take a look at **entities** table, you will see that there are two columns that determine the real type of an entity: **type** and **subtype**.
 * **Type** tells on which table to retrieve the rest of the data.
@@ -266,6 +267,29 @@ get_entities(['type' => 'group', 'subtype' => 'users', 'privacy >' => 1]);
 ```
 *Play with it the way you want*.
 
+As of version **1.3.x**, entities retrieved are instances of **KB_Entity** class that you can use to retrieve details or update the entity. Example:
+
+```php
+// Let's find the entity with ID #1
+$entity = get_entity(1);
+
+// Display username:
+echo $entity->username;
+
+// Display a metadata:
+echo $entity->meta_name; // i.e: echo $entity->company;
+
+// Updating a single detail:
+$entity->update($field, $value); // Returns a boolean.
+
+// To queue changes, you have two options:
+$entity->privacy = 2; // OR
+$entity->set('privacy', 2);
+
+// Then you can call the "save" method to save changes:
+$entity->save(); // Returns a boolean.
+```
+
 ## Bonus
 
 There are additional method that may be useful when developing your application.
@@ -281,6 +305,17 @@ In the example below, we are trying to get all users IDs WHERE
 roles (subtypes) are "administrator" OR "moderaotr" for example.
 */
 get_entities_ids('subtype', ['administrator', 'moderator']);
+```
+
+## Searching Entities
+
+To search entities, you may use the **find** method or its helper **find_entities**:
+
+```php
+$result = $this->kbcore->entities->find($field, $match, $limit, $offset);
+
+// Or the helper:
+$result = find_entities($field, $match, $limit, $offset);
 ```
 
 ## IMPORTANT
