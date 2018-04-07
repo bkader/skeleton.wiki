@@ -17,7 +17,7 @@ All common data are stored in **entities** table (creation date, update date, st
 
 ## Creating Users
 
-In order to create a new user account, you can use the **create** method or its helper **add_user**. Example:
+In order to create a new user account, you can use the `create` method or its helper `add_user`. Example:
 
 ```php
 $id = $this->kbcore->>users->create(array(
@@ -101,7 +101,7 @@ This method and its helper accept two more arguments (3rd and 4th) which are **l
 $users = get_users('subtype', 'regular', 10, 1);
 ```
 
-To retrieve all users from database, you can use the **get_all** method or its helper:
+To retrieve all users from database, you can use the `get_all` method or its helper:
 
 ```php
 $all_users = $this->kbcore->>users->get_all();
@@ -119,10 +119,10 @@ $all_users = $this->kbcore->>user->get_all(10, 2);
 $all_users = get_all_users(10, 2);
 ```
 
-**Note**: the method **get_many** can retrieve all users as well, all you have to do is to pass `NULL` as the 1st and 2nd argument then pass you *limit* and *offset*. Example:
+**Note**: the method `get_many` can retrieve all users as well, all you have to do is to pass `NULL` as the 1st and 2nd argument then pass you *limit* and *offset*. Example:
 
 ```php
-$all_users = $this->kbcore->>users->get_many(NULL, NULL, 10, 2);
+$all_users = $this->kbcore->users->get_many(NULL, NULL, 10, 2);
 
 // Or the helper:
 $all_users = get_users(NULL, NULL, 10, 2);
@@ -153,7 +153,7 @@ $user->save(); // Returns TRUE if updated, else false.
 
 ## Searching Users
 
-As of version **1.3.x**, it is possible to search for users using the **find** method or its helper **find_users**. Let's see how you can use it and some examples:
+As of version **1.3.x**, it is possible to search for users using the `find` method or its helper `find_users`. Let's see how you can use it and some examples:
 
 ```php
 // How to use:
@@ -173,7 +173,7 @@ $users = find_users(array(
 
 ## Updating Users
 
-To update a user, you can use the **update** method or the **update_user** helper. They both take the user ID as the first argument, and the array of data to set as the second (*array*). Example:
+To update a user, you can use the `update` method or the `update_user` helper. They both take the user ID as the first argument, and the array of data to set as the second (*array*). Example:
 
 ```php
 $this->kbcore->>users->update(1, array(
@@ -189,11 +189,12 @@ update_user(1, array(
     'privacy'    => 2,          // This one is in "entities" too.
 ));
 ```
+
 These method and function will return `TRUE` if the account is updated. Otherwise they will return `FALSE`.
 
 ## Deleting Users
 
-As explained on **entities** documentation, **delete** and **remove** are not alike. A deleted user still exists on the database but is flagged as **deleted**. Remove users are gone and all their data too. So be careful to what you want to use. Because delete and remove functions are almost alike in structure but different in function, we will only use **delete** as an example:
+As explained on **entities** documentation, `delete` and `remove` are not alike. A deleted user still exists on the database but is flagged as **deleted**. Remove users are gone and all their data too. So be careful to what you want to use. Because delete and remove functions are almost alike in structure but different in function, we will only use `delete` as an example:
 
 ```php
 // Delete a single user by ID or username.
@@ -226,6 +227,7 @@ delete_users([
     'created_at <' => time() - (DAY_IN_SECONDS * 2)
 ]);
 ```
+
 In the example #4, we are deleting all accounts of type **regular**, that has not been activated yet AND were created two (**2**) days ago.
 
 As I said earlier in this section, remove methods and functions are like those of delete. (BUT, don't forget that they completely erase data from database).
