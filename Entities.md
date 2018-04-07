@@ -1,10 +1,18 @@
-
 All what's on the website is considered to be an **entity**. Users, groups, and objects are all entities. The reason behind this approach if to have real **Global Unique IDs** and unique usernames. This way, if you displaying the entity's page is done by simply going to "*site_url/__username__*".
 In fact, if you take a look at **entities** table, you will see that there are two columns that determine the real type of an entity: **type** and **subtype**.
 * **Type** tells on which table to retrieve the rest of the data.
 * **subtype** tells only the real type of the entity.
 
 For instance, an entity of type **user** is treated as a user where the rest of data is stores in **users** table, **group** in **groups** table and **object** in **objects** table. These are the only allowed types but you are free to assign any **subtype** you want while building your application (see respective documentations for more details).
+
+* [Table Structure](#table-structure)
+* [Creating Entities](#creating-entities)
+* [Updating Entities](#creating-entities)
+* [Deleting Entities](#deleting-entities)
+* [Restore Entities](#restore-entities)
+* [Searching Entities](#searching-entities)
+* [Bonus](#bonus)
+* [Important](#important)
 
 ## Table Structure
 
@@ -126,6 +134,29 @@ $this->kbcore->entities->update_by(['id' => 1], ['username' => 'new_username']);
 ```
 
 In case you want to target all entities, simply pass a single argument to the method. It should be an array of data to update. If a single argument is passed, the **WHERE** clause is ignored and all entities will be targeted.
+
+As of version **1.3.x**, entities retrieved are instances of **KB_Entity** class that you can use to retrieve details or update the entity. Example:
+
+```php
+// Let's find the entity with ID #1
+$entity = get_entity(1);
+
+// Display username:
+echo $entity->username;
+
+// Display a metadata:
+echo $entity->meta_name; // i.e: echo $entity->company;
+
+// Updating a single detail:
+$entity->update($field, $value); // Returns a boolean.
+
+// To queue changes, you have two options:
+$entity->privacy = 2; // OR
+$entity->set('privacy', 2);
+
+// Then you can call the "save" method to save changes:
+$entity->save(); // Returns a boolean.
+```
 
 ## Deleting Entities
 
@@ -253,7 +284,7 @@ entities with be targeted.
 $this->kbcore->entities->get_many($field, $match);
 get_entities($field, $match);
 
-// EXAMPES:
+// EXAMPLES:
 
 // This will retrieve all entities of type "user".
 get_entities('type', 'user');
@@ -267,28 +298,17 @@ get_entities(['type' => 'group', 'subtype' => 'users', 'privacy >' => 1]);
 ```
 *Play with it the way you want*.
 
-As of version **1.3.x**, entities retrieved are instances of **KB_Entity** class that you can use to retrieve details or update the entity. Example:
+## Searching Entities
+
+As of version **1.3.0**, it is possible to search entities. To do so, you may use the **find** method or its helper **find_entities**:
 
 ```php
-// Let's find the entity with ID #1
-$entity = get_entity(1);
+$result = $this->kbcore->entities->find($field, $match, $limit, $offset);
 
-// Display username:
-echo $entity->username;
-
-// Display a metadata:
-echo $entity->meta_name; // i.e: echo $entity->company;
-
-// Updating a single detail:
-$entity->update($field, $value); // Returns a boolean.
-
-// To queue changes, you have two options:
-$entity->privacy = 2; // OR
-$entity->set('privacy', 2);
-
-// Then you can call the "save" method to save changes:
-$entity->save(); // Returns a boolean.
+// Or the helper:
+$result = find_entities($field, $match, $limit, $offset);
 ```
+
 
 ## Bonus
 
@@ -305,17 +325,6 @@ In the example below, we are trying to get all users IDs WHERE
 roles (subtypes) are "administrator" OR "moderaotr" for example.
 */
 get_entities_ids('subtype', ['administrator', 'moderator']);
-```
-
-## Searching Entities
-
-To search entities, you may use the **find** method or its helper **find_entities**:
-
-```php
-$result = $this->kbcore->entities->find($field, $match, $limit, $offset);
-
-// Or the helper:
-$result = find_entities($field, $match, $limit, $offset);
 ```
 
 ## IMPORTANT
