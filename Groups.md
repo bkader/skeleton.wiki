@@ -1,5 +1,3 @@
-# Groups
-
 Groups are one of the three (**3**) available entities types. Every entity that is not a user or an object is considered a group. Groups are everything that **gathers**, for example: 
 
 * A blog **category** is a group of posts.
