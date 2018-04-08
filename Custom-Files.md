@@ -383,7 +383,7 @@ Hashes, encrypts/decrypts strings and generates random strings.
 
 ## Plugins.php
 
-This is the file behind our custom WordPress-like hooks system.
+This is the file behind our custom WordPress-like hooks system ([Wiki](https://github.com/bkader/skeleton/wiki/Hooks-System)).
 
 ## Route.php
 
