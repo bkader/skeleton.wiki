@@ -1,5 +1,23 @@
 We are following the standard project folder, you might see few available directories: **docs**, **license**, **public**, **src** and **tests**.
 
+* [Edited Files](#edited-files)
+	* [index.php](#indexphp)
+	* [CodeIgniter.php](#codeigniterphp)
+	* [Common.php](#commonphp)
+* [Custom Files](#custom-files)
+	* [Admin_Controller.php](#admin_controllerphp)
+	* [Ajax_Controller.php](#ajax_controllerphp)
+	* [KB_Config.php](#kb_configphp)
+	* [KB_Controller.php](#kb_controllerphp)
+	* [KB_Hooks.php](#kb_hooksphp)
+	* [KB_Input.php](#kb_inputphp)
+	* [KB_Lang.php](#kb_langphp)
+	* [KB_Loader.php](#kb_loaderphp)
+	* [KB_Model.php](#kb_modelphp)
+	* [KB_Router.php](#kb_routerphp)
+	* [User_Controller.php](#user_controllerphp)
+	* [KB_Form_validation.php](#kb_form_validationphp)
+
 ## Edited Files
 
 Few modifications, enhancement and rewriting have been done to suit the need of the application. These are few to none changes but we have to mention them due to license agreement and so that you know what to do in case of a new CodeIgniter release.
@@ -29,7 +47,7 @@ define('KBPATH', $skeleton_path.DIRECTORY_SEPARATOR);
 define('DS', DIRECTORY_SEPARATOR);
 ```
 
-### CodeIgniter.php:
+### CodeIgniter.php
 
 From line **#60** to line **#66**, we simply added the Skeleton version constant (since v**1.3.3**).
 
@@ -149,7 +167,7 @@ Controllers extending this class accept only AJAX requests. They should have som
 * **$actions_post** (*array*): Array of method that accept POST requests.
 * **$secured** (*boolean*): Whether to secure the request or not.
 
-### KB_Config.php:
+### KB_Config.php
 
 At the very top of this file, we have included some of our collected custom helpers to suit our needs. So from line **#44** up to line **#48** you will find the following:
 
@@ -247,7 +265,7 @@ This class is used so hooks from Skeleton folder can be used as well.
 ### KB_Input.php
 
 Four (**4**) methods have been added to this class.
-#### 1. request:
+#### 1. request
 
 This method fetches an item from the `$_REQUEST` array.
 
@@ -260,11 +278,11 @@ Arguments:
 - index (_string_): Index for item to be fetched from $_REQUEST.
 - xss_clean (_boolean_): Whether to apply XSS filtering.
 
-#### 2. protocol:
+#### 2. protocol
 
 This method returns the protocol that the request was made with.
 
-#### 3. referrer:
+#### 3. referrer
 
 Returns the protocol that the request was made with.
 Arguments:
@@ -272,7 +290,7 @@ Arguments:
 - default (_string_): What to return if no referrer is found.
 - xss_clean (_boolean_): Whether to apply XSS filtering.
 
-#### 4. query_string:
+#### 4. query_string
 
 Returns the query string. that's all.
 Arguments:
@@ -280,7 +298,7 @@ Arguments:
 - default (_string_): What to return if nothing found.
 - xss_clean (_boolean_): Whether to apply XSS filtering.
 
-### KB_Lang.php:
+### KB_Lang.php
 
 The default behavior of **Lang** class has been changed a bit as well.
 When loading a language file, the **fallback** language is loaded first (Default: english), then the requested file is loaded ad keys are changed. This way even if a line is not translated into the language you want to use, it will still be available in the fallback language (english).
@@ -336,16 +354,16 @@ echo __('login', 'button');	// Outputs: "Sign In".
 _e('login', 'button');
 ```
 
-### KB_Loader.php:
+### KB_Loader.php
 
 This class overrides some of default **Loader** class behavior in order to use **HVMC** structure. In was inspired from [Jens Segers extension](https://github.com/jenssegers/codeigniter-hmvc-modules), take a look at the repository to know more.
 You may find out that some of original methods were removed because they were kind of unnecessary and because we made deeper checks by editing `_ci_load` and `_ci_load_stock_library` methods.
 
-### KB_Model.php:
+### KB_Model.php
 
 Because, again, we believe is simplicity, we are using an modified version of [Jamie Rumbelow](https://github.com/jamierumbelow/codeigniter-base-model)'s Base Model. Few methods have been added to it but we will leave this for **Models** sections.
 
-### KB_Router.php:
+### KB_Router.php
 
 Because we are using **HMVC** structure, we had to do some changes on default **Router** class behavior. This was as said above, inspired from **Jens Segers** extension but with some modifications.
 The new thing about this is that you can have routes folder in your application, or skeleton folder (_APPPATH/routes/_) in which you can put separate routing files that will be included before routes are set.
@@ -389,3 +407,31 @@ $details = $this->router->module_details('menus');
 ### User_Controller.php
 
 Controllers extending this class require a logged in users.
+
+### KB_Form_validation.php
+
+This file was created in order to add some useful stuff to CodeIgniter form validation library. Here are few filters you may use:
+
+* `alpha_extra`: Allow alpha-numeric characters with periods, underscores, spaces and dashes.
+* `unique_username`: it is used to check username uniqueness.
+* `unique_email`: it is used to check email addresses uniqueness.
+* `user_exists`: checks if the user exists in database.
+* `check_credentials`: check user's credentials on login page.
+* `current_password`: checks the current user's password.
+
+Default behavior of the filters listed below was changed in order to use parameters stored in configuration. See the example after them.
+
+* `min_length`, `max_length` and `exact_length`.
+* `greater_than`, `greater_than_equal_to`, `less_than` and `less_than_equal_to`
+
+```php
+// Let's suppose we set in a config file usernames min and max length to 5-32
+$config['username_min'] = 5;
+$config['username_max'] = 32;
+
+// We usually do:
+$this->form_validation->set_rules('username', 'Username', 'min_length[5]|max_length[32]');
+
+// With this modified, you can do:
+$this->form_validation->set_rules('username', 'Username', 'min_length[username_min|max_length[username_max]');
+```
