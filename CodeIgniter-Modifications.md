@@ -31,12 +31,27 @@ define('DS', DIRECTORY_SEPARATOR);
 
 ### CodeIgniter.php:
 
+From line **#60** to line **#66**, we simply added the Skeleton version constant (since v**1.3.3**).
+
+```php
+/**
+ * Skeleton Version
+ *
+ * @var	string
+ *
+ */
+	const KB_VERSION = '1.3.3';
+```
+
 We have include our custom **constants.php** file in which you will find some useful constants. At like **#75**:
+
 ```php
 	// Some useful constants are added.
 	require_once(KBPATH.'config/constants.php');
 ```
+
 From line **#218** to **#223** we have loaded our custom plugins class **CI_Plugins** that allows as to use a more advanced hooks system:
+
 ```php
 /*
  * ------------------------------------------------------
@@ -45,16 +60,18 @@ From line **#218** to **#223** we have loaded our custom plugins class **CI_Plug
  */
 	$PLG =& load_class('Plugins', 'libraries');
 ```
+
 And because we have included this class, you will also find on this file:
 
 ```php
-$PLG->do_action('pre_system'); 					// Line #217
 $PLG->do_action('pre_controller');				// Line #542
-$PLG->do_action('post_controller_constructor'); // Line #560
+$PLG->do_action('post_controller_constructor');	// Line #560
 $PLG->do_action('post_controller');				// Line #578
 $PLG->do_action('post_system');					// Line #596
 ```
-At lines **#427** to **#444** we have a little modification so controllers are loaded from the default folder *APPPATH/controllers* but also our custom folder *KBPATH/controllers*. Here is how those line were and below how they become:
+
+At lines **#429** to **#450** we have a little modification so controllers are loaded from the default folder *APPPATH/controllers* but also our custom folder *KBPATH/controllers*. Here is how those line were and below how they become:
+
 ```php
 // Line #405 (original CodeIgiter.php):
 if (empty($class) OR ! file_exists(APPPATH.'controllers/'.$RTR->directory.$class.'.php'))
@@ -83,8 +100,9 @@ else
 
 ### Common.php
 
-The **load_class** function has been altered a litte bit. In fact we have added our custom path to class loading and we are loading our custom classes right after core classes are loaded in order to enhance or override behavior.
+The **load_class** function has been altered a little bit. In fact we have added our custom path to class loading and we are loading our custom classes right after core classes are loaded in order to enhance or override behavior.
 At line **#155**:
+
 ```php
 // Before
 foreach (array(APPPATH, BASEPATH) as $path)
@@ -92,6 +110,7 @@ foreach (array(APPPATH, BASEPATH) as $path)
 // After
 foreach (array(APPPATH, KBPATH, BASEPATH) as $path)
 ```
+
 From line ** #170** to line **#182**, here is where we load our custom classes to enhance or override behavior:
 ```php
 /**
