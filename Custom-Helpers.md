@@ -1,6 +1,3 @@
-Custom Helpers
-==============
-
 CodeIgniter helpers are great, but that are some cool functions that we would love to have. Here is a list of custom helpers we have added:
 
 * [admin_helper.php](#admin_helperphp)
@@ -86,7 +83,7 @@ It contains three functions:
 * `mask_string`: yes, it mask a given string. For instance, you want to hide email addresses and keep only few characters at the beginning and the end, you can use it:
 
 ```php
-echo mark_string('myemail@address.com', 2, 2, '*');
+echo mask_string('myemail@address.com', 2, 2, '*');
 // Outputs: my***************om
 ```
 
