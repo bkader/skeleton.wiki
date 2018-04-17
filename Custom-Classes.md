@@ -1,6 +1,3 @@
-Custom Classes
-==============
-
 Several classes were added to ensure the application stays on the flow.
 
 * [KB_Config.php](#kb_configphp)
