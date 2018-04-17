@@ -3,8 +3,10 @@
 * [Home](https://github.com/bkader/skeleton/wiki)
 * [Installation Instructions](https://github.com/bkader/skeleton/wiki/Installation-Instructions)
 * [CodeIgniter Modifications](https://github.com/bkader/skeleton/wiki/CodeIgniter-Modifications)
-* [Custom Files](https://github.com/bkader/skeleton/wiki/Custom-Files)
 * [Hooks System](https://github.com/bkader/skeleton/wiki/Hooks-System)
+* [Custom Classes](https://github.com/bkader/skeleton/wiki/Custom-Classes)
+* [Custom Libraries](https://github.com/bkader/skeleton/wiki/Custom-Libraries)
+* [Custom Helpers](https://github.com/bkader/skeleton/wiki/Custom-Helpers)
 
 **Tables and Libraries**
 
