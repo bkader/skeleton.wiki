@@ -26,6 +26,7 @@
 * [Themes](https://github.com/bkader/skeleton/wiki/Themes-Development)
 * [Plugins](https://github.com/bkader/skeleton/wiki/Plugins-Development)
 * [Modules](https://github.com/bkader/skeleton/wiki/Modules-Development)
+* [Languages](https://github.com/bkader/skeleton/wiki/Languages)
 * [Development Logics](https://github.com/bkader/skeleton/wiki/Development-Logics)
 
 **Dashboard Contexts**
