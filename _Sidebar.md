@@ -25,4 +25,5 @@
 
 * [Themes](https://github.com/bkader/skeleton/wiki/Themes-Development)
 * [Plugins](https://github.com/bkader/skeleton/wiki/Plugins-Development)
+* [Modules](https://github.com/bkader/skeleton/wiki/Modules-Development)
 * [Development Logics](https://github.com/bkader/skeleton/wiki/Development-Logics)
