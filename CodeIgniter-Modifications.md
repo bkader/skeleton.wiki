@@ -38,6 +38,16 @@ define('DS', DIRECTORY_SEPARATOR);
 // Some useful constants are added.
 require_once(KBPATH.'config/constants.php');
 ```
+* At line **#367**, we edited the `get_instance` function to avoid calling `CI_Controller`.. We don't really know if it is useful or not but, in case we see any ambigious behavior, we may roll-back to old one:
+```php
+function &get_instance()
+{
+	static $CI;
+	isset($CI) OR $CI = CI_Controller::get_instance();
+	return $CI;
+}
+```
+
 * Lines from **#405** up to **#411** we replace by our custom check. In the modified file you will find them from **#408** up to **#425**.
 
 ```php
