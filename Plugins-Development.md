@@ -10,23 +10,46 @@ To create your first plugin, here are step you need to follow:
 
 1. Create your plugin's folder within the **content/plugins/** directory. The folder's name should be a **slug** representation of your plugin's name. For example, the **Hello world** example plugin's folder is name **helloworld**.
 2. Create the main plugin's file (**php file**) with same name as the folder. For example, the **Hello World** plugin's main file is: **content/plugins/helloworld.php**.
-3. <del>Make sure to create the **manifest.json** (*json*) file within the plugin's folder. This file is required for the plugin to be recognized and listed. See below what this file should contain</del>.
+3. Make sure to create the **manifest.json** (*json*) file within the plugin's folder. This file is required for the plugin to be recognized and listed. See below what this file should contain.
 
-The **manifest.json** is no longer needed. Simply add required headers to your main plugin file like so:
+Here is an example of the `manifest.json` file of a plugin called **The Title**:
+
+```json
+{
+    "name": "Site name to title",
+    "plugin_uri": "https://github.com/bkader/skeleton",
+    "description": "This plugin adds website name to page title.",
+    "version": "0.3.0",
+    "license": "MIT",
+    "license_uri": null,
+    "author": "Kader Bouyakoub",
+    "author_uri": "https://github.com/bkader",
+    "author_email": "bkader@mail.com",
+    "tags": "csk, codeigniter, skeleton, plugin, title, ianhub, bkader",
+    "translations": {
+        "french": {
+            "name": "Nom du site au titre",
+            "description": "Ce plugin ajoute le nom du site aux titres des pages."
+        },
+        "arabic": {
+            "name": "اسم الموقع إلى العنوان",
+            "description": "يضيف هذا المكون الإضافي اسم موقع الويب إلى عناوين الصفحات."
+        }
+    }
+}
+```
+
+You can provide languages files if needed. Simply add the language folder name and language index key to your manifest file, or use default ones, which are `language` for the folder and `PLUGIN_FOLDER_NAME` for language index. For custom ones, add inside your manifest file:
+
+```json
+"language_folder": "i18n",
+"language_index": "my-custom-index"
+```
+
+To retrieve your lines within your application, use the index like so:
 
 ```php
-/**
- * Plugin Name: Cache Assets
- * Description: This plugins combines all your CSS and JS files into a single CSS file and a single JS file reduce http requests and cache assets. This file is then cached for a period you choose.
- * Version: 0.3.0
- * License: MIT
- * License URI: http://opensource.org/licenses/MIT
- * Author: Kader Bouyakoub
- * Author URI: https://github.com/bkader
- * Author Email: bkader@mail.com
- * Tags: skeleton, cache, assets
- * Language Folder: langs
- */
+echo line('line-to-retrieve', 'my-custom-index'); // Or plugins folder name as default.
 ```
 
 ## Plugins Hooks
