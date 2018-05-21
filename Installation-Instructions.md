@@ -2,8 +2,13 @@ The stable branch will always be the **master** branch. So you may want to downl
 
 ## Downloading Skeleton
 
-* [CodeIgniter Skeleton v1.1.0](https://github.com/bkader/skeleton/zip/1.1.0)
-* [CodeIgniter Skeleton v1.0.0](https://github.com/bkader/skeleton/zip/1.0.0)
+* [CodeIgniter Skeleton v2.0.0](https://github.com/bkader/skeleton/archive/2.0.0.zip)
+* [CodeIgniter Skeleton v1.5.0](https://github.com/bkader/skeleton/archive/1.5.0.zip)
+* [CodeIgniter Skeleton v1.4.0](https://github.com/bkader/skeleton/archive/1.4.0.zip)
+* [CodeIgniter Skeleton v1.3.0](https://github.com/bkader/skeleton/archive/1.3.0.zip)
+* [CodeIgniter Skeleton v1.2.0](https://github.com/bkader/skeleton/archive/1.2.0.zip)
+* [CodeIgniter Skeleton v1.1.0](https://github.com/bkader/skeleton/archive/1.1.0.zip)
+* [CodeIgniter Skeleton v1.0.0](https://github.com/bkader/skeleton/archive/1.0.0.zip)
 
 Public Git access is available at [GitHub](https://github.com/bkader/skeleton). Please note that while every effort is made to keep this code base functional, we cannot guarantee the functionality of code taken from the develop branch.
 
