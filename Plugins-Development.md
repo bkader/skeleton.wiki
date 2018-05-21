@@ -1,7 +1,3 @@
-
-Plugins Development
-===============
-
 Plugins is another cool thing added alongside CodeIgniter. If you are not familiar with this term, you are invited to look for it on the internet. Major **CMS** has integrated plugins system (see **WordPress** plugins).  
 
 ## Creating Plugins
