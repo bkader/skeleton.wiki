@@ -12,6 +12,7 @@ Several classes were added to ensure the application stays on the flow.
 * [Admin_Controller.php](#admin_controllerphp)
 * [AJAX_Controller.php](#ajax_controllerphp)
 * [Process_Controller.php](#process_controllerphp)
+* <a href="https://github.com/bkader/skeleton/wiki/CS-Cache-Object" target="_blank">CS Cache Object</a>
 
 ## KB_Config.php
 
