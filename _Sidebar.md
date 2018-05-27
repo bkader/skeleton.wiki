@@ -7,6 +7,7 @@
 * [Custom Classes](https://github.com/bkader/skeleton/wiki/Custom-Classes)
 * [Custom Libraries](https://github.com/bkader/skeleton/wiki/Custom-Libraries)
 * [Custom Helpers](https://github.com/bkader/skeleton/wiki/Custom-Helpers)
+* [Data Cache Object](https://github.com/bkader/skeleton/wiki/Data-Cache-Object)
 
 **Tables and Libraries**
 
