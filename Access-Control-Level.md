@@ -1,6 +1,3 @@
-
-# Access Control Level
-
 This module adds a whole new Access Control Level to your CodeIgniter Skeleton application.
 
 ## Installation
