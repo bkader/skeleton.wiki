@@ -95,7 +95,7 @@ add_filter('theme_layouts_path', function($path) {
 });
 
 // Partials:
-add_filter('theme_layouts_path', function($path) {
+add_filter('theme_partials_path', function($path) {
 
     // Change path:
     $path = get_theme_path('templates/partials/');
@@ -105,7 +105,7 @@ add_filter('theme_layouts_path', function($path) {
 });
 
 // Views:
-add_filter('theme_layouts_path', function($path) {
+add_filter('theme_views_path', function($path) {
 
     // Change the path:
     $path = get_theme_path('templates/');
