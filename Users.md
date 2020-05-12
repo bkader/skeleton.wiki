@@ -193,6 +193,16 @@ update_user(1, array(
 
 These method and function will return `TRUE` if the account is updated. Otherwise they will return `FALSE`.
 
+Any changes that were made to the user's object before being saved are stored within a queue. If you want to retrieve the array of data that is waiting to be pushed, you can use the **dirty()** method:
+
+```php
+$user = get_user(1); // get user
+$user->firstname = 'New Name';
+
+// Let's see what's waiting.
+$queue = $user->dirty(); // returns an associative array
+```
+
 ## Deleting Users
 
 As explained on **entities** documentation, `delete` and `remove` are not alike. A deleted user still exists on the database but is flagged as **deleted**. Remove users are gone and all their data too. So be careful to what you want to use. Because delete and remove functions are almost alike in structure but different in function, we will only use `delete` as an example:
