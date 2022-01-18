@@ -21,6 +21,7 @@
 * [Variables](https://github.com/bkader/skeleton/wiki/Variables)
 * [Relations](https://github.com/bkader/skeleton/wiki/Relations)
 * [Options](https://github.com/bkader/skeleton/wiki/Options)
+* [Menus & Navigations](https://github.com/bkader/skeleton/wiki/Menus)
 
 **Developers Section**
 
